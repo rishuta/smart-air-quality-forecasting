@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/rishuta/smart-air-quality-forecasting",
+  "commit": "36a40c4af3a6542f5c38bf109f0cfce5616c776b",
+  "files": [
+    "members/rishuta/lstm/results/predictions_2026.csv",
+    "members/rishuta/gru/results/predictions_2026.csv"
+  ]
+}

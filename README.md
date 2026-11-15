@@ -17,6 +17,10 @@ The dataset contains **14,592 hourly observations and 11 pollutants**, covering 
 
 Daily, weekly and monthly predictions are evaluated using **MAE**, **RMSE** and the signed error **predicted minus actual**. Each observed period average requires at least 75% hourly coverage. Monthly findings are exploratory because only one training year is available.
 
+## Demonstration
+
+See the [project demonstration](docs/demonstration.md) for a walkthrough, model results and instructions to open the [interactive forecast explorer](docs/demonstration/index.html) included in this repository. The explorer uses saved predictions and supports model, pollutant and forecast-period selection, charts, error metrics and CSV download.
+
 ## Results
 
 - [LSTM report](members/rishuta/lstm/LSTM_Report.pdf)

@@ -64,3 +64,7 @@ The holdout covers one seasonal period at one station. Results cannot establish 
 | `tests/` | Future-data invariance, split-boundary and missing-label checks |
 
 Library references: [Random Forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html), [median imputation](https://scikit-learn.org/stable/modules/generated/sklearn.impute.SimpleImputer.html), [XGBoost model export](https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html).
+
+## Atmos pre-final project
+
+[Presentation, thesis, multi-city PatchTST, AQI evaluation and dashboard](atmos/README.md) · [Live forecast](https://atmos-delhi.netlify.app/)

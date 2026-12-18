@@ -1,0 +1,11 @@
+# Multi-city teacher and student PatchTST
+
+The student forecasts PM2.5. The teacher has a shared encoder with a pollutant identifier and forecasts each of ten other channels from its own 48-hour history. Both produce 48 hourly outputs. During student training a separate head matches the frozen teacher’s standardized trajectories for available channels with a smooth L1 weight of 0.15. The matched control has the same seed, architecture and optimization without guidance.
+
+Training uses windows ending before November 2025, with November and December validation selecting the lowest supervised normalized loss. The teacher selected epoch 8 and both students selected epoch 22. Each input is centered and scaled using its own observed history. Near-constant histories can inflate normalized losses because the scale floor is 0.01. Compare physical-unit RMSE in test.csv. See curves.png for optimization history.
+
+Delhi, Mumbai and Chennai contributed PM2.5, PM10 and ozone. The other eight channels use Delhi station data only. Test dates run from January 3 through August 31, 2026 where available. Each midnight forecast is scored on its first 24 hours with 36 or more observed input hours, a valid last reading and at least 18 measured targets. This does not validate the second day or delayed reporting. Original and standalone scores come from the matched comparison.csv. Units are µg/m³ except NOx in ppb and CO in mg/m³.
+
+Across Bengaluru, Pune and Hyderabad, the joint model beat the original on 8/8 available comparisons, persistence on 7/8 and standalone on 3/8. Bengaluru ozone performed worse than persistence. Student guidance changed external PM2.5 RMSE by less than 0.06 µg/m³ in each city. These previously inspected stations are excluded from training but cannot establish independent confirmation. One seed and one station per city limit inference.
+
+From the parent folder, run python joint.py to retrain and python evaluate_joint.py to rescore saved weights. Run python forecast_joint.py history.csv forecast.csv with local hourly timestamps in the first column and any of pm25, pm10, no, no2, nox, nh3, so2, co, o3, benzene, toluene in training units. Channels without sufficient history are skipped. example.csv is a historical replay issued at midnight on January 3, 2026. It contains no live predictions.
